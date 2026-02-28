@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>GIBAYASHI_TOYS</title>
+    <style>
+        .product-container {
+            display: flex;          /* 讓商品橫向排列 */
+            gap: 20px;              /* 商品間距 */
+            flex-wrap: wrap;        /* 太多會自動換行 */
+        }
+
+        .product {
+            width: 200px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .product img {
+            width: 100%;
+        }
+    </style>
+    <style>
+        body {
+    font-family: Arial;
+    background-color: #f5f5f5;
+        }
+
+        div {
+    background: white;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>日本代購商品列表</h1>
+    <div class="product-container">
+
+        <div class="product">
+        <h2>商品名稱</h2>
+        <p>價格：1000円</p>
+        <p>日本正版品</p>
+        </div>
+
+        <div class="product">
+        <h2>青森犬 雪玉</h2>
+        <img src="images/product1.jpg">
+        <p>價格：1000円</p>
+        <p>日本正版品</p>
+    </div>
+
+</body>
+<script>
+fetch("https://opensheet.elk.sh/1kTOhb5-c42zVjsGIznm1ZxystA_K3tmlOzQLRTJDGVk/工作表1")
+.then(res => res.json())
+.then(data => {
+
+    const container = document.querySelector(".product-container");
+    container.innerHTML = "";
+
+    data.forEach(item => {
+        const product = `
+            <div class="product">
+                <h2>${item.name}</h2>
+                <img src="${item.image}">
+                <p>價格：${item.price}円</p>
+                <p>${item.description}</p>
+            </div>
+        `;
+        container.innerHTML += product;
+    });
+
+})
+.catch(error => console.error("錯誤:", error));
+</script>
+</html>
